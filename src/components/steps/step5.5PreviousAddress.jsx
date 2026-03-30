@@ -182,8 +182,13 @@ export default function PreviousAddress({ data, updateData, nextStep, prevStep, 
           <div className="form-field-group-manual">
             <label className="form-label-premium">Building Number</label>
             <div className="relative">
-              <input type="text" className="form-input-premium" value={manualData.buildingNumber} onChange={(e) => handleUpdateManual('buildingNumber', e.target.value)} />
-              {manualData.buildingNumber.length > 0 && (
+              <input 
+                type="text" 
+                className={`form-input-premium ${(manualData.buildingNumber && !/^\d*$/.test(manualData.buildingNumber)) ? 'form-input-error' : ''}`} 
+                value={manualData.buildingNumber} 
+                onChange={(e) => handleUpdateManual('buildingNumber', e.target.value)} 
+              />
+              {manualData.buildingNumber.length > 0 && /^\d+$/.test(manualData.buildingNumber) && (
                 <div className="checkmark-wrapper">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="12" r="12" fill="#00cba0"/>
@@ -191,7 +196,16 @@ export default function PreviousAddress({ data, updateData, nextStep, prevStep, 
                   </svg>
                 </div>
               )}
+              {manualData.buildingNumber && !/^\d*$/.test(manualData.buildingNumber) && (
+                <div className="checkmark-wrapper">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="12" fill="#dc2626"/>
+                    <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+              )}
             </div>
+            {manualData.buildingNumber && !/^\d*$/.test(manualData.buildingNumber) && <span className="form-error-text">Please enter numbers only</span>}
           </div>
           <div className="form-field-group-manual">
             <label className="form-label-premium">Street</label>
@@ -206,7 +220,7 @@ export default function PreviousAddress({ data, updateData, nextStep, prevStep, 
                 </div>
               )}
               {showErrors && !manualData.street && (
-                <div className="error-icon-wrapper">
+                <div className="checkmark-wrapper">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="12" r="12" fill="#dc2626"/>
                     <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
@@ -229,7 +243,7 @@ export default function PreviousAddress({ data, updateData, nextStep, prevStep, 
                 </div>
               )}
               {showErrors && !manualData.townCity && (
-                <div className="error-icon-wrapper">
+                <div className="checkmark-wrapper">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="12" r="12" fill="#dc2626"/>
                     <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
@@ -242,8 +256,13 @@ export default function PreviousAddress({ data, updateData, nextStep, prevStep, 
           <div className="form-field-group-manual mb-6">
             <label className="form-label-premium">Postcode</label>
             <div className="relative">
-              <input type="text" className={`form-input-premium ${(showErrors && !manualData.postcode) ? 'form-input-error' : ''}`} value={manualData.postcode} onChange={(e) => handleUpdateManual('postcode', e.target.value)} />
-              {manualData.postcode.length > 4 && (
+              <input 
+                type="text" 
+                className={`form-input-premium ${(showErrors && !manualData.postcode) || (manualData.postcode && !/^\d*$/.test(manualData.postcode)) ? 'form-input-error' : ''}`} 
+                value={manualData.postcode} 
+                onChange={(e) => handleUpdateManual('postcode', e.target.value)} 
+              />
+              {manualData.postcode.length > 4 && /^\d+$/.test(manualData.postcode) && (
                 <div className="checkmark-wrapper">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="12" r="12" fill="#00cba0"/>
@@ -251,9 +270,9 @@ export default function PreviousAddress({ data, updateData, nextStep, prevStep, 
                   </svg>
                 </div>
               )}
-              {showErrors && !manualData.postcode && (
-                <div className="error-icon-wrapper">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {((showErrors && !manualData.postcode) || (manualData.postcode && !/^\d*$/.test(manualData.postcode))) && (
+                <div className="checkmark-wrapper">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="12" fill="#dc2626"/>
                     <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
@@ -261,6 +280,7 @@ export default function PreviousAddress({ data, updateData, nextStep, prevStep, 
               )}
             </div>
             {showErrors && !manualData.postcode && <span className="form-error-text">Please enter your postcode</span>}
+            {manualData.postcode && !/^\d*$/.test(manualData.postcode) && <span className="form-error-text">Please enter numbers only</span>}
           </div>
         </div>
       )}

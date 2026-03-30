@@ -193,21 +193,24 @@ export default function Address({ data, updateData, nextStep }) {
           {[
             { field: 'flatNumber',     label: 'Flat or Unit Number', required: false },
             { field: 'buildingName',   label: 'Building Name',       required: false },
-            { field: 'buildingNumber', label: 'Building Number',     required: false },
+            { field: 'buildingNumber', label: 'Building Number',     required: false, isNumeric: true },
             { field: 'street',         label: 'Street',              required: true  },
             { field: 'townCity',       label: 'Town/City',           required: true  },
-            { field: 'postcode',       label: 'Postcode',            required: true  },
-          ].map(({ field, label, required }) => (
+            { field: 'postcode',       label: 'Postcode',            required: true, isNumeric: true  },
+          ].map(({ field, label, required, isNumeric }) => (
             <ManualField
               key={field}
               label={label}
               required={required}
+              isNumeric={isNumeric}
               value={manualData[field]}
               onChange={(v) => setManualData(prev => ({ ...prev, [field]: v }))}
             />
           ))}
           <Button
-            disabled={!manualData.street.trim() || !manualData.townCity.trim() || !manualData.postcode.trim()}
+            disabled={!manualData.street.trim() || !manualData.townCity.trim() || !manualData.postcode.trim() || 
+                     (manualData.buildingNumber && !/^\d*$/.test(manualData.buildingNumber)) || 
+                     (manualData.postcode && !/^\d*$/.test(manualData.postcode))}
             onClick={() => {
               const fields = [manualData.flatNumber, manualData.buildingName, manualData.buildingNumber, manualData.street, manualData.townCity, manualData.postcode].filter(f => f.trim());
               updateData('address', fields.join(', '));
@@ -241,10 +244,14 @@ export default function Address({ data, updateData, nextStep }) {
   );
 }
 
-function ManualField({ label, required, value, onChange }) {
+function ManualField({ label, required, value, onChange, isNumeric }) {
   const [touched, setTouched] = useState(false);
-  const isError = required && touched && !value.trim();
-  const isValid = required ? value.trim().length > 1 : value.trim().length > 0;
+  
+  const isInvalidNumeric = isNumeric && value.trim().length > 0 && !/^\d+$/.test(value);
+  const isMissingRequired = required && touched && !value.trim();
+  
+  const isError = isMissingRequired || isInvalidNumeric;
+  const isValid = !isError && (required ? value.trim().length > 1 : value.trim().length > 0);
 
   return (
     <div className="form-field-group-manual">
@@ -274,7 +281,8 @@ function ManualField({ label, required, value, onChange }) {
           </div>
         )}
       </div>
-      {isError && <span className="form-error-text">Please enter your {label.toLowerCase()}</span>}
+      {isMissingRequired && <span className="form-error-text">Please enter your {label.toLowerCase()}</span>}
+      {isInvalidNumeric && !isMissingRequired && <span className="form-error-text">Please enter numbers only</span>}
     </div>
   );
 }

@@ -910,8 +910,8 @@ select {
 .form-fields-container {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: 2rem;
+  /*gap: 1rem;*/
+  margin-bottom: 1rem;
 }
 
 .input-grid-2-col {
@@ -931,7 +931,7 @@ select {
   color: #111111;
   font-size: 1rem;
   /* 16px */
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
   line-height: 1.5;
 }
 
@@ -940,7 +940,7 @@ select {
   font-size: 1rem;
   /* 16px */
   font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
   /* Tightened per screenshot */
   color: #000000;
 }
@@ -974,7 +974,7 @@ select {
   display: block;
   font-size: 14px;
   font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
   color: #000000;
 }
 
@@ -982,7 +982,7 @@ select {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 16px;
 }
 
 .title-option-btn {
@@ -1014,16 +1014,16 @@ select {
   background: none;
   border: none;
   color: #111111;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
   text-decoration: underline;
   cursor: pointer;
   padding: 0;
   margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
 }
 
 .form-helper-text {
@@ -1218,8 +1218,8 @@ select {
 
 .form-label-premium {
   display: block;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   margin-bottom: 0.5rem;
   color: #000000;
   text-align: left;
@@ -1502,4 +1502,30 @@ select {
   display: block;
   margin-top: 0.5rem;
   animation: fadeIn 0.2s ease-in;
+}
+
+.employer-notice-text {
+  font-size: 15px;
+  color: #6b7280;
+  margin-top: -0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.title-link-btn {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  color: #111111;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.title-link-btn span {
+  font-size: 1.25rem;
 }

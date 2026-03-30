@@ -13,14 +13,14 @@ export default function WorkDuration({ data, updateData, nextStep, prevStep, cur
   };
 
   const { years, months } = data.workDuration;
-  
+
   // Validation logic
   const yearsVal = parseInt(years || '0', 10);
   const monthsVal = parseInt(months || '0', 10);
-  
+
   const isMonthsInvalid = monthsVal > 11;
   const isDurationZero = yearsVal === 0 && monthsVal === 0 && (years !== '' || months !== '');
-  
+
   const isValid = !isMonthsInvalid && (yearsVal > 0 || monthsVal > 0) && (years !== '' || months !== '');
 
   const handleContinue = () => {
@@ -32,7 +32,10 @@ export default function WorkDuration({ data, updateData, nextStep, prevStep, cur
   };
 
   const getStepTitle = () => {
-    switch (data.employmentStatus) {
+    const employer = data.employmentDetails?.employerName;
+    const status = data.employmentStatus;
+
+    switch (status) {
       case 'Retired':
         return "How long have you been retired?";
       case 'Disability':
@@ -47,10 +50,13 @@ export default function WorkDuration({ data, updateData, nextStep, prevStep, cur
         return "How long have you been unemployed?";
       case 'Full-Time':
       case 'Part-Time':
-      case 'Self-Employed':
       case 'Agency Worker':
       case 'Sub-Contractor':
+        return employer ? `How long have you worked at ${employer}?` : `How long have you worked there?`;
+      case 'Self-Employed':
+        return "How long have you been self-employed?";
       case 'Armed Forces':
+        return "How long have you been in the armed forces?";
       default:
         return "How long have you worked there?";
     }
@@ -87,8 +93,8 @@ export default function WorkDuration({ data, updateData, nextStep, prevStep, cur
             {showErrors && isDurationZero && (
               <div className="error-icon-wrapper">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="12" cy="12" r="12" fill="#dc2626"/>
-                  <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="12" r="12" fill="#dc2626" />
+                  <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
             )}
@@ -118,8 +124,8 @@ export default function WorkDuration({ data, updateData, nextStep, prevStep, cur
             {showErrors && (isMonthsInvalid || isDurationZero) && (
               <div className="error-icon-wrapper">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="12" cy="12" r="12" fill="#dc2626"/>
-                  <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="12" r="12" fill="#dc2626" />
+                  <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
             )}

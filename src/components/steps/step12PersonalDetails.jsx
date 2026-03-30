@@ -75,7 +75,7 @@ export default function PersonalDetails({ data, updateData, nextStep, prevStep, 
         </div>
 
         <div>
-          <label className="title-label">First Name</label>
+          <label className="form-label-premium">First Name</label>
           <div className="relative">
             <input
               type="text"
@@ -110,7 +110,7 @@ export default function PersonalDetails({ data, updateData, nextStep, prevStep, 
         </div>
 
         <div>
-          <label className="title-label">Last Name</label>
+          <label className="form-label-premium">Last Name</label>
           <div className="relative">
             <input
               type="text"

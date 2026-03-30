@@ -10,7 +10,7 @@ export default function Button({ children, onClick, disabled, className = '', ty
   return (
     <button
       type={type}
-      className={`btn-continue ${className}`}
+      className={`btn-continue  ${className}`}
       onClick={onClick}
       disabled={disabled}
     >

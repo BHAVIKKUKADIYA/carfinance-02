@@ -37,7 +37,7 @@ export default function ContactDetails({ data, updateData, submitForm, prevStep,
 
   return (
     <StepLayout
-      title="Finally, what are your contact details?"
+      title=" "
       currentStep={currentStep}
       totalSteps={totalSteps}
       onBack={prevStep}
@@ -115,7 +115,7 @@ export default function ContactDetails({ data, updateData, submitForm, prevStep,
       </div>
 
       <Button onClick={handleSubmit}>
-        Submit Application →
+        Get My Quote
       </Button>
     </StepLayout>
   );

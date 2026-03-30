@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './index.css';
 
 // Import all steps
@@ -23,35 +23,53 @@ const TOTAL_STEPS = 13;
 
 const WORKING_STATUSES = ['Full-Time', 'Part-Time', 'Self-Employed', 'Agency Worker', 'Armed Forces', 'Sub-Contractor'];
 
+const INITIAL_FORM_DATA = {
+  vehicleType: '',
+  drivingLicence: '',
+  maritalStatus: '',
+  dateOfBirth: { day: '', month: '', year: '' },
+  addresses: [
+    {
+      address: '',
+      residentialStatus: '',
+      duration: { years: '', months: '' }
+    }
+  ],
+  currentIndex: 0,
+  employments: [
+    {
+      employmentStatus: '',
+      employmentDetails: { jobTitle: '', employerName: '', workLocation: '' },
+      workDuration: { years: '', months: '' }
+    }
+  ],
+  employmentIndex: 0,
+  monthlyIncome: '',
+  loanAmount: 0,
+  loanAmountNotSure: false,
+  personalDetails: { title: '', firstName: '', lastName: '' },
+  contactDetails: { email: '', phone: '' }
+};
+
 function App() {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [formData, setFormData] = useState({
-    vehicleType: '',
-    drivingLicence: '',
-    maritalStatus: '',
-    dateOfBirth: { day: '', month: '', year: '' },
-    addresses: [
-      {
-        address: '',
-        residentialStatus: '',
-        duration: { years: '', months: '' }
-      }
-    ],
-    currentIndex: 0,
-    employments: [
-      {
-        employmentStatus: '',
-        employmentDetails: { jobTitle: '', employerName: '', workLocation: '' },
-        workDuration: { years: '', months: '' }
-      }
-    ],
-    employmentIndex: 0,
-    monthlyIncome: '',
-    loanAmount: 0,
-    loanAmountNotSure: false,
-    personalDetails: { title: '', firstName: '', lastName: '' },
-    contactDetails: { email: '', phone: '' }
+  const [currentStep, setCurrentStep] = useState(() => {
+    const saved = localStorage.getItem('formStep');
+    return saved ? parseFloat(saved) : 0;
   });
+
+  const [formData, setFormData] = useState(() => {
+    const saved = localStorage.getItem('formData');
+    try {
+      return saved ? JSON.parse(saved) : INITIAL_FORM_DATA;
+    } catch (e) {
+      return INITIAL_FORM_DATA;
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('formStep', currentStep.toString());
+    localStorage.setItem('formData', JSON.stringify(formData));
+  }, [currentStep, formData]);
 
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -256,6 +274,8 @@ function App() {
   const handleSubmit = () => {
     console.log('Form submitted with data:', formData);
     setIsSubmitted(true);
+    localStorage.removeItem('formStep');
+    localStorage.removeItem('formData');
   };
 
   if (isSubmitted) {

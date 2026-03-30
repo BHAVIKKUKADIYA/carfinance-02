@@ -31,12 +31,34 @@ export default function WorkDuration({ data, updateData, nextStep, prevStep, cur
     }
   };
 
-  const workingStatusNames = ['Full-Time', 'Part-Time', 'Self-Employed', 'Agency Worker', 'Armed Forces', 'Sub-Contractor'];
-  const isTimeBasedStatus = !workingStatusNames.includes(data.employmentStatus);
+  const getStepTitle = () => {
+    switch (data.employmentStatus) {
+      case 'Retired':
+        return "How long have you been retired?";
+      case 'Disability':
+        return "How long have you been on disability living allowance?";
+      case 'Student':
+        return "How long have you been a student?";
+      case 'Family Carer':
+        return "How long have you been a non professional carer?";
+      case 'Homemaker':
+        return "How long have you been a homemaker?";
+      case 'Not Employed':
+        return "How long have you been unemployed?";
+      case 'Full-Time':
+      case 'Part-Time':
+      case 'Self-Employed':
+      case 'Agency Worker':
+      case 'Sub-Contractor':
+      case 'Armed Forces':
+      default:
+        return "How long have you worked there?";
+    }
+  };
 
   return (
     <StepLayout
-      title={isTimeBasedStatus ? "How long have you been in this status?" : "How long have you worked there?"}
+      title={getStepTitle()}
       currentStep={currentStep}
       totalSteps={totalSteps}
       onBack={prevStep}

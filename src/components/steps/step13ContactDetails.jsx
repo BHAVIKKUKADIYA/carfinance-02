@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import StepLayout from '../layout/StepLayout';
 import Button from '../ui/Button';
 
 export default function ContactDetails({ data, updateData, submitForm, prevStep, currentStep, totalSteps }) {
+  const [showErrors, setShowErrors] = useState(false);
+  const [touched, setTouched] = useState({ email: false, phone: false });
+
   const handleChange = (field, value) => {
     updateData('contactDetails', {
       ...data.contactDetails,
@@ -10,11 +13,27 @@ export default function ContactDetails({ data, updateData, submitForm, prevStep,
     });
   };
 
+  const handleBlur = (field) => {
+    setTouched(prev => ({ ...prev, [field]: true }));
+  };
+
   const { email, phone } = data.contactDetails;
   
-  const isValidEmail = email.includes('@') && email.includes('.');
-  const isValidPhone = phone.length >= 10;
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const isValidPhone = phone.length === 10;
   const isValid = isValidEmail && isValidPhone;
+
+  const showEmailError = (showErrors || touched.email) && !isValidEmail;
+  const showPhoneError = (showErrors || touched.phone) && !isValidPhone;
+
+  const handleSubmit = () => {
+    if (isValid) {
+      submitForm();
+    } else {
+      setShowErrors(true);
+      setTouched({ email: true, phone: true });
+    }
+  };
 
   return (
     <StepLayout
@@ -29,12 +48,20 @@ export default function ContactDetails({ data, updateData, submitForm, prevStep,
           <div className="relative">
             <input 
               type="email" 
-              className="form-input-premium" 
+              className={`form-input-premium ${showEmailError ? 'form-input-error' : ''}`} 
               placeholder="e.g. john.doe@example.com"
               value={email}
               onChange={(e) => handleChange('email', e.target.value)}
+              onBlur={() => handleBlur('email')}
             />
-            {isValidEmail && (
+            {showEmailError ? (
+              <div className="error-icon-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="12" fill="#dc2626"/>
+                  <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            ) : isValidEmail && (
               <div className="checkmark-wrapper">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <circle cx="12" cy="12" r="12" fill="#00cba0"/>
@@ -43,6 +70,9 @@ export default function ContactDetails({ data, updateData, submitForm, prevStep,
               </div>
             )}
           </div>
+          {showEmailError && (
+            <span className="form-error-text">Please enter a valid email address</span>
+          )}
         </div>
 
         <div className="form-field-group-manual">
@@ -50,12 +80,20 @@ export default function ContactDetails({ data, updateData, submitForm, prevStep,
           <div className="relative">
             <input 
               type="tel" 
-              className="form-input-premium" 
+              className={`form-input-premium ${showPhoneError ? 'form-input-error' : ''}`}
               placeholder="e.g. 07123456789"
               value={phone}
               onChange={(e) => handleChange('phone', e.target.value.replace(/\D/g, ''))}
+              onBlur={() => handleBlur('phone')}
             />
-            {isValidPhone && (
+            {showPhoneError ? (
+              <div className="error-icon-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="12" fill="#dc2626"/>
+                  <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            ) : isValidPhone && (
               <div className="checkmark-wrapper">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <circle cx="12" cy="12" r="12" fill="#00cba0"/>
@@ -64,6 +102,9 @@ export default function ContactDetails({ data, updateData, submitForm, prevStep,
               </div>
             )}
           </div>
+          {showPhoneError && (
+            <span className="form-error-text">Please enter a valid mobile number (10 digits)</span>
+          )}
         </div>
       </div>
       
@@ -73,7 +114,7 @@ export default function ContactDetails({ data, updateData, submitForm, prevStep,
         </p>
       </div>
 
-      <Button onClick={submitForm} disabled={!isValid}>
+      <Button onClick={handleSubmit}>
         Submit Application →
       </Button>
     </StepLayout>

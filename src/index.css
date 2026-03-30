@@ -1476,8 +1476,10 @@ select {
 }
 
 /* Premium Form Errors */
-.form-input-premium.form-input-error {
+.form-input-premium.form-input-error,
+.title-option-btn.error {
   border-color: #dc2626 !important;
+  color: #dc2626 !important;
   background-color: #fef2f2 !important;
   box-shadow: none !important;
 }

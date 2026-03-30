@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import StepLayout from '../layout/StepLayout';
 import Button from '../ui/Button';
 
 export default function EmploymentDetails({ data, updateData, nextStep, prevStep, currentStep, totalSteps }) {
+  const [showErrors, setShowErrors] = useState(false);
+  const [touched, setTouched] = useState({ jobTitle: false, employerName: false, workLocation: false });
   
   const handleChange = (field, value) => {
     updateData('employmentDetails', {
@@ -11,25 +13,32 @@ export default function EmploymentDetails({ data, updateData, nextStep, prevStep
     });
   };
 
+  const handleBlur = (field) => {
+    setTouched(prev => ({ ...prev, [field]: true }));
+  };
+
   const { jobTitle, employerName, workLocation } = data.employmentDetails;
   
   const isSelfOrArmed = data.employmentStatus === 'Self-Employed' || data.employmentStatus === 'Armed Forces';
 
+  const jobTitleValid = jobTitle.trim().length >= 2;
+  const employerNameValid = isSelfOrArmed || employerName.trim().length >= 2;
+  const workLocationValid = workLocation.trim().length >= 2;
+
+  const isValid = jobTitleValid && employerNameValid && workLocationValid;
+
   const handleContinue = () => {
-    if (isSelfOrArmed) {
-      if (jobTitle && workLocation) nextStep();
+    if (isValid) {
+      nextStep();
     } else {
-      if (jobTitle && employerName && workLocation) nextStep();
+      setShowErrors(true);
+      setTouched({ jobTitle: true, employerName: true, workLocation: true });
     }
   };
 
-  const isValid = isSelfOrArmed 
-    ? (jobTitle.trim() && workLocation.trim())
-    : (jobTitle.trim() && employerName.trim() && workLocation.trim());
-
   return (
     <StepLayout
-      title={isSelfOrArmed ? "What's your current job title?" : "Provide your current employment details:"}
+      title={isSelfOrArmed ? "What's your current job title?" : "Tell us about your current employment"}
       currentStep={currentStep}
       totalSteps={totalSteps}
       onBack={prevStep}
@@ -44,12 +53,20 @@ export default function EmploymentDetails({ data, updateData, nextStep, prevStep
           <div className="relative">
             <input 
               type="text" 
-              className="form-input-premium" 
+              className={`form-input-premium ${(touched.jobTitle && !jobTitleValid) || (showErrors && !jobTitleValid) ? 'form-input-error' : ''}`} 
               placeholder="e.g. Software Engineer"
               value={jobTitle}
               onChange={(e) => handleChange('jobTitle', e.target.value)}
+              onBlur={() => handleBlur('jobTitle')}
             />
-            {jobTitle.trim().length > 2 && (
+            {(touched.jobTitle && !jobTitleValid) || (showErrors && !jobTitleValid) ? (
+              <div className="error-icon-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="12" fill="#dc2626"/>
+                  <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            ) : jobTitleValid && (
               <div className="checkmark-wrapper">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <circle cx="12" cy="12" r="12" fill="#00cba0"/>
@@ -58,6 +75,9 @@ export default function EmploymentDetails({ data, updateData, nextStep, prevStep
               </div>
             )}
           </div>
+          {((touched.jobTitle && !jobTitleValid) || (showErrors && !jobTitleValid)) && (
+            <span className="form-error-text">Please enter your job title</span>
+          )}
         </div>
 
         {!isSelfOrArmed && (
@@ -66,12 +86,20 @@ export default function EmploymentDetails({ data, updateData, nextStep, prevStep
             <div className="relative">
               <input 
                 type="text" 
-                className="form-input-premium" 
+                className={`form-input-premium ${(touched.employerName && !employerNameValid) || (showErrors && !employerNameValid) ? 'form-input-error' : ''}`} 
                 placeholder="e.g. Tech Corp Ltd"
                 value={employerName}
                 onChange={(e) => handleChange('employerName', e.target.value)}
+                onBlur={() => handleBlur('employerName')}
               />
-              {employerName.trim().length > 2 && (
+              {(touched.employerName && !employerNameValid) || (showErrors && !employerNameValid) ? (
+                <div className="error-icon-wrapper">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12" fill="#dc2626"/>
+                    <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+              ) : employerNameValid && (
                 <div className="checkmark-wrapper">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="12" r="12" fill="#00cba0"/>
@@ -80,22 +108,33 @@ export default function EmploymentDetails({ data, updateData, nextStep, prevStep
                 </div>
               )}
             </div>
+            {((touched.employerName && !employerNameValid) || (showErrors && !employerNameValid)) && (
+              <span className="form-error-text">Please enter your employer name</span>
+            )}
           </div>
         )}
 
         <div className="form-field-group-manual">
           <label className="form-label-premium">
-            {isSelfOrArmed ? "City/Town of Workplace" : "Work Location (City)"}
+            {isSelfOrArmed ? "City/Town of Workplace" : "Where is your workplace based? "}
           </label>
           <div className="relative">
             <input 
               type="text" 
-              className="form-input-premium" 
+              className={`form-input-premium ${(touched.workLocation && !workLocationValid) || (showErrors && !workLocationValid) ? 'form-input-error' : ''}`} 
               placeholder={isSelfOrArmed ? "" : "e.g. London"}
               value={workLocation}
               onChange={(e) => handleChange('workLocation', e.target.value)}
+              onBlur={() => handleBlur('workLocation')}
             />
-            {workLocation.trim().length > 2 && (
+            {(touched.workLocation && !workLocationValid) || (showErrors && !workLocationValid) ? (
+              <div className="error-icon-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="12" fill="#dc2626"/>
+                  <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            ) : workLocationValid && (
               <div className="checkmark-wrapper">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <circle cx="12" cy="12" r="12" fill="#00cba0"/>
@@ -104,11 +143,14 @@ export default function EmploymentDetails({ data, updateData, nextStep, prevStep
               </div>
             )}
           </div>
+          {((touched.workLocation && !workLocationValid) || (showErrors && !workLocationValid)) && (
+            <span className="form-error-text">Please enter your workplace location</span>
+          )}
           {isSelfOrArmed && <span className="form-helper-text">e.g. Manchester</span>}
         </div>
       </div>
       
-      <Button onClick={handleContinue} disabled={!isValid}>
+      <Button onClick={handleContinue}>
         Continue
       </Button>
     </StepLayout>

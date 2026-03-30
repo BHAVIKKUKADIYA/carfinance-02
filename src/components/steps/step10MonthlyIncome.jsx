@@ -4,20 +4,28 @@ import Button from '../ui/Button';
 
 export default function MonthlyIncome({ data, updateData, nextStep, prevStep, currentStep, totalSteps }) {
   const [showErrors, setShowErrors] = useState(false);
+  const [touched, setTouched] = useState(false);
 
   const handleChange = (e) => {
     updateData('monthlyIncome', e.target.value.replace(/\D/g, ''));
+  };
+
+  const handleBlur = () => {
+    setTouched(true);
   };
 
   const incomeVal = parseInt(data.monthlyIncome || '0', 10);
   const isInvalid = incomeVal === 0;
   const isValid = incomeVal > 0;
 
+  const showsError = (showErrors && isInvalid) || (touched && isInvalid);
+
   const handleContinue = () => {
     if (isValid) {
       nextStep();
     } else {
       setShowErrors(true);
+      setTouched(true);
     }
   };
 
@@ -34,14 +42,22 @@ export default function MonthlyIncome({ data, updateData, nextStep, prevStep, cu
           <span className="input-prefix">£</span>
           <input
             type="text"
-            className={`form-input-premium input-with-prefix ${(showErrors && isInvalid) ? 'form-input-error' : ''}`}
+            className={`form-input-premium input-with-prefix ${showsError ? 'form-input-error' : ''}`}
             placeholder="e.g. 2000"
             value={data.monthlyIncome}
             inputMode="numeric"
             pattern="[0-9]*"
             onChange={handleChange}
+            onBlur={handleBlur}
           />
-          {data.monthlyIncome.length > 0 && !isInvalid && (
+          {showsError ? (
+            <div className="error-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="12" fill="#dc2626" />
+                <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          ) : data.monthlyIncome.length > 0 && !isInvalid && (
             <div className="checkmark-wrapper">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="12" cy="12" r="12" fill="#00cba0" />
@@ -49,16 +65,8 @@ export default function MonthlyIncome({ data, updateData, nextStep, prevStep, cu
               </svg>
             </div>
           )}
-          {showErrors && isInvalid && (
-            <div className="error-icon-wrapper">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="12" fill="#dc2626" />
-                <path d="M12 7V13M12 17H12.01" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-          )}
         </div>
-        {showErrors && isInvalid && (
+        {showsError && (
           <span className="form-error-text">Please enter a valid amount</span>
         )}
       </div>

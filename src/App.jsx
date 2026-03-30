@@ -2,21 +2,21 @@ import { useState } from 'react';
 import './index.css';
 
 // Import all steps
-import VehicleType from './components/steps/VehicleType';
-import DrivingLicence from './components/steps/DrivingLicence';
-import MaritalStatus from './components/steps/MaritalStatus';
-import DateOfBirth from './components/steps/DateOfBirth';
-import Address from './components/steps/Address';
-import ResidentialStatus from './components/steps/ResidentialStatus';
-import PreviousAddress from './components/steps/PreviousAddress';
+import VehicleType from './components/steps/step0VehicleType';
+import DrivingLicence from './components/steps/step1DrivingLicence';
+import MaritalStatus from './components/steps/step2MaritalStatus';
+import DateOfBirth from './components/steps/step3DateOfBirth';
+import Address from './components/steps/step4Address';
+import ResidentialStatus from './components/steps/step5ResidentialStatus';
+import PreviousAddress from './components/steps/step5.5PreviousAddress';
 import AddressDuration from './components/steps/step6AddressDuration6';
 import EmploymentStatus from './components/steps/step7EmploymentStatus';
 import EmploymentDetails from './components/steps/step8EmploymentDetails';
 import WorkDuration from './components/steps/step9WorkDuration';
 import MonthlyIncome from './components/steps/step10MonthlyIncome';
-import LoanAmount from './components/steps/LoanAmount';
-import PersonalDetails from './components/steps/PersonalDetails';
-import ContactDetails from './components/steps/ContactDetails';
+import LoanAmount from './components/steps/step11LoanAmount';
+import PersonalDetails from './components/steps/step12PersonalDetails';
+import ContactDetails from './components/steps/step13ContactDetails';
 import SuccessScreen from './components/steps/SuccessScreen';
 
 const TOTAL_STEPS = 13;
